@@ -17,6 +17,7 @@ followed by any architectural or technical changes.
 
 ### Fixes
 
+- *(Ireland)* Saint Brigid's Day is on 1 February when that day is a Monday ([#441](https://github.com/azuyalabs/yasumi/issues/441))
 - *(Test)* Rename test classes to end in Test
 - Respect requested locales in substitute holiday names
 - Remove dead Juneteenth substitute block
@@ -40,18 +41,21 @@ followed by any architectural or technical changes.
 
 ### Testing
 
+- Replace single-use literal data providers with TestWith
 - *(Japan)* Add tests for September bridge days and substitute holidays before 1973 ([#431](https://github.com/azuyalabs/yasumi/issues/431))
 - *(Japan)* Fix boundary years and risky tests for moved holidays ([#430](https://github.com/azuyalabs/yasumi/issues/430))
 
 ### Other
 
+- *(Composer)* Bump packages to the latest used version
+- *(Rector)* Remove deprecated earlyReturn argument
 - *(Docs)* Remove astray trailing whitespace
 - *(Deps)* Drop unused ext-json, ext-intl and deprecation rules
 - *(Deps)* Pin GitHub actions to specific commit SHA
 
 ## New Contributors ❤️
 
-- @bardrop made their first contribution
+* @bardrop made their first contribution
 
 ## [2.12.0] - 2026-09-30
 
