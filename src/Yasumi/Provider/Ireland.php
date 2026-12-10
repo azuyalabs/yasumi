@@ -127,7 +127,7 @@ class Ireland extends AbstractProvider
      * Saint Brigid's Day.
      *
      * Saint Brigid's Day, also known as Imbolc, is a Gaelic traditional festival. It became an official public
-     * holiday in 2023.
+     * holiday in 2023. It is held on the first Monday in February, or on 1 February when that day is a Friday.
      *
      * @see https://www.irishstatutebook.ie/eli/2022/si/50/made/en/html
      * @see https://en.wikipedia.org/wiki/Imbolc
@@ -140,7 +140,7 @@ class Ireland extends AbstractProvider
 
         $dateTime = new \DateTime("{$this->year}-02-01", DateTimeZoneFactory::getDateTimeZone($this->timezone));
         if (5 !== (int) $dateTime->format('w')) {
-            $dateTime->modify('next monday');
+            $dateTime = new \DateTime("next monday {$this->year}-01-31", DateTimeZoneFactory::getDateTimeZone($this->timezone));
         }
 
         $this->addHoliday(new Holiday(
