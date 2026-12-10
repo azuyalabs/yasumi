@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace Yasumi\tests\Australia;
 
+use PHPUnit\Framework\Attributes\TestWith;
 use Yasumi\Holiday;
 use Yasumi\tests\HolidayTestCase;
 
@@ -58,7 +59,10 @@ class EasterMondayTest extends AustraliaBaseTestCase implements HolidayTestCase
      *
      * @throws \Exception
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('HolidayDataProvider2')]
+    #[TestWith([2011, '2011-04-26'])]
+    #[TestWith([2038, '2038-04-27'])]
+    #[TestWith([2095, '2095-04-26'])]
+    #[TestWith([2163, '2163-04-26'])]
     public function testHoliday2(int $year, string $expected): void
     {
         $this->assertHoliday(
@@ -89,21 +93,6 @@ class EasterMondayTest extends AustraliaBaseTestCase implements HolidayTestCase
         }
 
         return $data;
-    }
-
-    /**
-     * Returns a list of test dates.
-     *
-     * @return array<array> list of test dates for the holiday defined in this test
-     */
-    public static function HolidayDataProvider2(): array
-    {
-        return [
-            [2011, '2011-04-26'],
-            [2038, '2038-04-27'],
-            [2095, '2095-04-26'],
-            [2163, '2163-04-26'],
-        ];
     }
 
     /**

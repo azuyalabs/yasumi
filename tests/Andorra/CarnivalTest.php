@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace Yasumi\tests\Andorra;
 
+use PHPUnit\Framework\Attributes\TestWith;
 use Yasumi\Holiday;
 use Yasumi\tests\HolidayTestCase;
 
@@ -40,30 +41,16 @@ class CarnivalTest extends AndorraBaseTestCase implements HolidayTestCase
      *
      * @throws \Exception
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('HolidayDataProvider')]
+    #[TestWith([2020, new \DateTime('2020-2-25', new \DateTimeZone(self::TIMEZONE))])]
+    #[TestWith([2021, new \DateTime('2021-2-16', new \DateTimeZone(self::TIMEZONE))])]
+    #[TestWith([2022, new \DateTime('2022-3-1', new \DateTimeZone(self::TIMEZONE))])]
+    #[TestWith([2023, new \DateTime('2023-2-21', new \DateTimeZone(self::TIMEZONE))])]
+    #[TestWith([2024, new \DateTime('2024-2-13', new \DateTimeZone(self::TIMEZONE))])]
+    #[TestWith([2025, new \DateTime('2025-3-4', new \DateTimeZone(self::TIMEZONE))])]
+    #[TestWith([2026, new \DateTime('2026-2-17', new \DateTimeZone(self::TIMEZONE))])]
     public function testHoliday(int $year, \DateTimeInterface $expected): void
     {
         $this->assertHoliday(self::REGION, self::HOLIDAY, $year, $expected);
-    }
-
-    /**
-     * Returns a list of test dates used for assertion of Carnival.
-     *
-     * @return array<array> list of test dates for Carnival
-     *
-     * @throws \Exception
-     */
-    public static function HolidayDataProvider(): array
-    {
-        return [
-            [2020, new \DateTime('2020-2-25', new \DateTimeZone(self::TIMEZONE))],
-            [2021, new \DateTime('2021-2-16', new \DateTimeZone(self::TIMEZONE))],
-            [2022, new \DateTime('2022-3-1', new \DateTimeZone(self::TIMEZONE))],
-            [2023, new \DateTime('2023-2-21', new \DateTimeZone(self::TIMEZONE))],
-            [2024, new \DateTime('2024-2-13', new \DateTimeZone(self::TIMEZONE))],
-            [2025, new \DateTime('2025-3-4', new \DateTimeZone(self::TIMEZONE))],
-            [2026, new \DateTime('2026-2-17', new \DateTimeZone(self::TIMEZONE))],
-        ];
     }
 
     /**

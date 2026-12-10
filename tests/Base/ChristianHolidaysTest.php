@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace Yasumi\tests\Base;
 
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Yasumi\Provider\ChristianHolidays;
 
@@ -53,7 +54,16 @@ class ChristianHolidaysTest extends TestCase
      *
      * @throws \Exception
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('orthodoxEasterDataProvider')]
+    #[TestWith([1583, '1583-04-10'])]
+    #[TestWith([1700, '1700-04-11'])]
+    #[TestWith([1899, '1899-04-30'])]
+    #[TestWith([1900, '1900-04-22'])]
+    #[TestWith([2024, '2024-05-05'])]
+    #[TestWith([2099, '2099-04-12'])]
+    #[TestWith([2100, '2100-05-02'])]
+    #[TestWith([2101, '2101-04-24'])]
+    #[TestWith([2200, '2200-04-06'])]
+    #[TestWith([2400, '2400-04-16'])]
     public function testOrthodoxEasterUsesTheJulianGregorianGapOfThatYear(int $year, string $expected): void
     {
         $provider = new class {
@@ -66,22 +76,5 @@ class ChristianHolidaysTest extends TestCase
         };
 
         self::assertSame($expected, $provider->orthodoxEaster($year, 'UTC')->format('Y-m-d'));
-    }
-
-    /** @return array<int, array{int, string}> */
-    public static function orthodoxEasterDataProvider(): array
-    {
-        return [
-            [1583, '1583-04-10'],
-            [1700, '1700-04-11'],
-            [1899, '1899-04-30'],
-            [1900, '1900-04-22'],
-            [2024, '2024-05-05'],
-            [2099, '2099-04-12'],
-            [2100, '2100-05-02'],
-            [2101, '2101-04-24'],
-            [2200, '2200-04-06'],
-            [2400, '2400-04-16'],
-        ];
     }
 }

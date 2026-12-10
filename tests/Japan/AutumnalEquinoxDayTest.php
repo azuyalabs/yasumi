@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace Yasumi\tests\Japan;
 
+use PHPUnit\Framework\Attributes\TestWith;
 use Yasumi\Holiday;
 use Yasumi\tests\HolidayTestCase;
 
@@ -62,7 +63,11 @@ class AutumnalEquinoxDayTest extends JapanBaseTestCase implements HolidayTestCas
      *
      * @throws \Exception
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('autumnalEquinoxHolidaysProvider')]
+    #[TestWith([1951, 9, 24])]
+    #[TestWith([1999, 9, 23])]
+    #[TestWith([2013, 9, 23])]
+    #[TestWith([2016, 9, 22])]
+    #[TestWith([2122, 9, 23])]
     public function testAutumnalEquinoxDayBetween1948And2150(int $year, int $month, int $day): void
     {
         $this->assertHoliday(
@@ -71,22 +76,6 @@ class AutumnalEquinoxDayTest extends JapanBaseTestCase implements HolidayTestCas
             $year,
             new \DateTime("{$year}-{$month}-{$day}", new \DateTimeZone(self::TIMEZONE))
         );
-    }
-
-    /**
-     * Returns a list of all Japanese Autumnal Equinox holidays used for assertions.
-     *
-     * @return array<array> list of test dates for the holiday defined in this test
-     */
-    public static function autumnalEquinoxHolidaysProvider(): array
-    {
-        return [
-            [1951, 9, 24],
-            [1999, 9, 23],
-            [2013, 9, 23],
-            [2016, 9, 22],
-            [2122, 9, 23],
-        ];
     }
 
     /**

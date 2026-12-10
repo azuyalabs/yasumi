@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace Yasumi\tests\SouthKorea;
 
-use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use Yasumi\Holiday;
 use Yasumi\Provider\DateTimeZoneFactory;
 use Yasumi\tests\HolidayTestCase;
@@ -92,7 +92,14 @@ class HangulDayTest extends SouthKoreaBaseTestCase implements HolidayTestCase
      *
      * @throws \Exception
      */
-    #[DataProvider('SubstituteHolidayDataProvider')]
+    #[TestWith([1960, '1960-10-10'])]
+    #[TestWith([2027, '2027-10-11'])]
+    #[TestWith([2032, '2032-10-11'])]
+    #[TestWith([2033, '2033-10-10'])]
+    #[TestWith([2038, '2038-10-11'])]
+    #[TestWith([2039, '2039-10-10'])]
+    #[TestWith([2044, '2044-10-10'])]
+    #[TestWith([2049, '2049-10-11'])]
     public function testSubstituteHoliday(int $year, string $expected): void
     {
         $this->assertSubstituteHoliday(
@@ -145,19 +152,5 @@ class HangulDayTest extends SouthKoreaBaseTestCase implements HolidayTestCase
             static::generateRandomYear(self::RESTORATION_YEAR),
             Holiday::TYPE_OFFICIAL
         );
-    }
-
-    public static function SubstituteHolidayDataProvider(): array
-    {
-        return [
-            [1960, '1960-10-10'],
-            [2027, '2027-10-11'],
-            [2032, '2032-10-11'],
-            [2033, '2033-10-10'],
-            [2038, '2038-10-11'],
-            [2039, '2039-10-10'],
-            [2044, '2044-10-10'],
-            [2049, '2049-10-11'],
-        ];
     }
 }

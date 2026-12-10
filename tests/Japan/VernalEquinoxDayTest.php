@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace Yasumi\tests\Japan;
 
+use PHPUnit\Framework\Attributes\TestWith;
 use Yasumi\Holiday;
 use Yasumi\tests\HolidayTestCase;
 
@@ -62,7 +63,11 @@ class VernalEquinoxDayTest extends JapanBaseTestCase implements HolidayTestCase
      *
      * @throws \Exception
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('vernalEquinoxHolidaysProvider')]
+    #[TestWith([1948, 3, 22])]
+    #[TestWith([2013, 3, 20])]
+    #[TestWith([2016, 3, 20])]
+    #[TestWith([2025, 3, 20])]
+    #[TestWith([2143, 3, 21])]
     public function testVernalEquinoxDayBetween1948And2150(int $year, int $month, int $day): void
     {
         $this->assertHoliday(
@@ -71,22 +76,6 @@ class VernalEquinoxDayTest extends JapanBaseTestCase implements HolidayTestCase
             $year,
             new \DateTime("{$year}-{$month}-{$day}", new \DateTimeZone(self::TIMEZONE))
         );
-    }
-
-    /**
-     * Returns a list of all Japanese Vernal Equinox holidays used for assertions.
-     *
-     * @return array<array> list of test dates for the holiday defined in this test
-     */
-    public static function vernalEquinoxHolidaysProvider(): array
-    {
-        return [
-            [1948, 3, 22],
-            [2013, 3, 20],
-            [2016, 3, 20],
-            [2025, 3, 20],
-            [2143, 3, 21],
-        ];
     }
 
     /**
