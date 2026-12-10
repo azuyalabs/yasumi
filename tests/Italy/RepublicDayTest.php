@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace Yasumi\tests\Italy;
 
+use PHPUnit\Framework\Attributes\TestWith;
 use Yasumi\Holiday;
 use Yasumi\tests\HolidayTestCase;
 
@@ -43,18 +44,47 @@ class RepublicDayTest extends ItalyBaseTestCase implements HolidayTestCase
     public const ESTABLISHMENT_YEAR = 1946;
 
     /**
-     * Tests Republic Day on or after 1946.
+     * Tests Republic Day from 1946 to 1976, and on or after 2001 (2 June).
      *
      * @throws \Exception
      */
     public function testRepublicDayOnAfter1946(): void
     {
-        $year = static::generateRandomYear(self::ESTABLISHMENT_YEAR);
+        $year = static::generateRandomYear(self::ESTABLISHMENT_YEAR, 1976);
         $this->assertHoliday(
             self::REGION,
             self::HOLIDAY,
             $year,
             new \DateTime("{$year}-6-2", new \DateTimeZone(self::TIMEZONE))
+        );
+
+        $year = static::generateRandomYear(2001);
+        $this->assertHoliday(
+            self::REGION,
+            self::HOLIDAY,
+            $year,
+            new \DateTime("{$year}-6-2", new \DateTimeZone(self::TIMEZONE))
+        );
+    }
+
+    /**
+     * Tests Republic Day from 1977 to 2000. In these years it was held on the first Sunday of June.
+     *
+     * @param int    $year     the year for which the holiday defined in this test needs to be tested
+     * @param string $expected the expected date
+     *
+     * @throws \Exception
+     */
+    #[TestWith([1977, '1977-06-05'])]
+    #[TestWith([1990, '1990-06-03'])]
+    #[TestWith([2000, '2000-06-04'])]
+    public function testRepublicDayFrom1977To2000(int $year, string $expected): void
+    {
+        $this->assertHoliday(
+            self::REGION,
+            self::HOLIDAY,
+            $year,
+            new \DateTime($expected, new \DateTimeZone(self::TIMEZONE))
         );
     }
 
