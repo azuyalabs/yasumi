@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace Yasumi\tests\Ireland;
 
+use PHPUnit\Framework\Attributes\TestWith;
 use Yasumi\Holiday;
 use Yasumi\tests\HolidayTestCase;
 
@@ -70,13 +71,37 @@ class StBrigidsDayTest extends IrelandBaseTestCase implements HolidayTestCase
             $year = static::generateRandomYear(self::ESTABLISHMENT_YEAR);
             $date = new \DateTime("{$year}-02-01", new \DateTimeZone(self::TIMEZONE));
             if ('Friday' !== $date->format('l')) {
-                $date = new \DateTime("{$year}-02-01 first monday", new \DateTimeZone(self::TIMEZONE));
+                $date = new \DateTime("next monday {$year}-01-31", new \DateTimeZone(self::TIMEZONE));
             }
 
             $data[] = [$year, $date->format('Y-m-d')];
         }
 
         return $data;
+    }
+
+    /**
+     * Tests the holiday on known dates: the first Monday in February, or 1 February when that day is a Friday.
+     * When 1 February is a Monday (e.g. 2027), the holiday is on 1 February itself.
+     *
+     * @param int    $year     the year for which the holiday defined in this test needs to be tested
+     * @param string $expected the expected date
+     *
+     * @throws \Exception
+     */
+    #[TestWith([2023, '2023-02-06'])]
+    #[TestWith([2026, '2026-02-02'])]
+    #[TestWith([2027, '2027-02-01'])]
+    #[TestWith([2030, '2030-02-01'])]
+    #[TestWith([2038, '2038-02-01'])]
+    public function testHolidayOnKnownDates(int $year, string $expected): void
+    {
+        $this->assertHoliday(
+            self::REGION,
+            self::HOLIDAY,
+            $year,
+            new \DateTime($expected, new \DateTimeZone(self::TIMEZONE))
+        );
     }
 
     /**
