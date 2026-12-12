@@ -20,7 +20,6 @@ namespace Yasumi;
 use Yasumi\Exception\InvalidYearException;
 use Yasumi\Exception\ProviderNotFoundException;
 use Yasumi\Exception\UnknownLocaleException;
-use Yasumi\Provider\AbstractProvider;
 
 /**
  * Class Yasumi.
@@ -40,18 +39,6 @@ class Yasumi
 
     /** Global translations */
     private static ?Translations $globalTranslations = null;
-
-    /**
-     * Provider class to be ignored (Abstract, trait, other).
-     *
-     * @var array<string>
-     */
-    private static array $ignoredProvider = [
-        'AbstractProvider',
-        'CommonHolidays',
-        'ChristianHolidays',
-        'Czechia',
-    ];
 
     /**
      * Determines the next working day based on a given start date.
@@ -187,7 +174,6 @@ class Yasumi
      * @throws \InvalidArgumentException if the year parameter is not between the defined lower and upper bounds
      * @throws UnknownLocaleException    if the locale parameter is invalid
      * @throws ProviderNotFoundException if the holiday provider for the given ISO3166-2 code does not exist
-     * @throws \ReflectionException
      */
     public static function createByISO3166_2(
         string $isoCode,
@@ -207,67 +193,10 @@ class Yasumi
      * Returns a list of available holiday providers.
      *
      * @return array<string, string> list of available holiday providers
-     *
-     * @throws \ReflectionException
      */
     public static function getProviders(): array
     {
-        // Basic static cache
-        static $providers;
-        if (null !== $providers && [] !== $providers) {
-            return $providers;
-        }
-
-        $providers = [];
-        $filesIterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(
-            __DIR__ . \DIRECTORY_SEPARATOR . 'Provider',
-            \FilesystemIterator::SKIP_DOTS
-        ), \RecursiveIteratorIterator::SELF_FIRST);
-
-        /** @var \SplFileInfo $file */
-        foreach ($filesIterator as $file) {
-            if ($file->isDir()) {
-                continue;
-            }
-
-            if ('php' !== $file->getExtension()) {
-                continue;
-            }
-
-            if (\in_array(
-                $file->getBasename('.php'),
-                self::$ignoredProvider,
-                true
-            )) {
-                continue;
-            }
-            $quotedDs = preg_quote(\DIRECTORY_SEPARATOR, '');
-            $provider = preg_replace("#^.+{$quotedDs}Provider{$quotedDs}(.+)\\.php$#", '$1', $file->getPathName());
-
-            if (! is_string($provider)) {
-                continue;
-            }
-
-            /** @var class-string $providerClass */
-            $providerClass = sprintf('Yasumi\Provider\%s', str_replace('/', '\\', $provider));
-            $class = new \ReflectionClass($providerClass);
-
-            $key = 'ID';
-
-            if (! $class->isSubclassOf(AbstractProvider::class)) {
-                continue;
-            }
-
-            if (! $class->hasConstant($key)) {
-                continue;
-            }
-
-            if (is_string($constantValue = $class->getConstant($key))) {
-                $providers[strtoupper($constantValue)] = $provider;
-            }
-        }
-
-        return $providers;
+        return require __DIR__ . '/data/providers.php';
     }
 
     /**

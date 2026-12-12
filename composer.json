@@ -66,6 +66,7 @@
     "cs": "vendor/bin/php-cs-fixer fix -v --diff --dry-run",
     "cs-fix": "vendor/bin/php-cs-fixer fix -v",
     "phpstan": "vendor/bin/phpstan analyse",
+    "providers": "php bin/generate-provider-map.php",
     "rector": "vendor/bin/rector --dry-run",
     "rector-fix": "vendor/bin/rector",
     "test": "vendor/bin/phpunit"
