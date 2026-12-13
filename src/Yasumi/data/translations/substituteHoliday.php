@@ -23,4 +23,5 @@ return [
     'en_US' => '{0} observed',
     'ja' => '振替休日 ({0})',
     'ko' => '대체공휴일',
+    'uz_Latn' => '{0} (koʻchirilgan dam olish kuni)',
 ];

@@ -173,6 +173,7 @@ return [
     'UA' => 'Ukraine',
     'US' => 'USA',
     'US-NYSE' => 'USA/NYSE',
+    'UZ' => 'Uzbekistan',
     'VE' => 'Venezuela',
     'ZA' => 'SouthAfrica',
 ];
