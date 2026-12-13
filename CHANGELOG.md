@@ -29,6 +29,7 @@ followed by any architectural or technical changes.
 
 ### Performance
 
+- Replace ISO3166-2 provider scan with a static map
 - Cache the holiday count
 - Build holiday date from timestamp
 - Cache calculated Easter dates
