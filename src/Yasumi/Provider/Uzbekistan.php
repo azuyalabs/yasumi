@@ -195,12 +195,14 @@ class Uzbekistan extends AbstractProvider
      */
     protected function calculateIndependenceDay(): void
     {
-        $this->addHoliday(new Holiday(
-            'independenceDay',
-            ['uz_Latn' => 'Mustaqillik kuni'],
-            new \DateTime("{$this->year}-09-01", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
-            $this->locale
-        ));
+        if ($this->year >= 1991) {
+            $this->addHoliday(new Holiday(
+                'independenceDay',
+                ['uz_Latn' => 'Mustaqillik kuni'],
+                new \DateTime("{$this->year}-09-01", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
+                $this->locale
+            ));
+        }
     }
 
     /**
