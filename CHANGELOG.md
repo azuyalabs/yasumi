@@ -10,6 +10,8 @@ followed by any architectural or technical changes.
 
 ## [unreleased]
 
+## [2.13.0] - 2026-12-14
+
 ### Features
 
 - Add Uzbekistan holiday provider ([#442](https://github.com/azuyalabs/yasumi/issues/442))
@@ -334,7 +336,8 @@ followed by any architectural or technical changes.
 - @mtbossa made their first contribution
 - @thrashzone13 made their first contribution
 
-[unreleased]: https://github.com/azuyalabs/yasumi/compare/2.12.0..HEAD
+[unreleased]: https://github.com/azuyalabs/yasumi/compare/2.13.0..HEAD
+[2.13.0]: https://github.com/azuyalabs/yasumi/compare/2.12.0..2.13.0
 [2.12.0]: https://github.com/azuyalabs/yasumi/compare/2.11.0..2.12.0
 [2.11.0]: https://github.com/azuyalabs/yasumi/compare/2.10.0..2.11.0
 [2.10.0]: https://github.com/azuyalabs/yasumi/compare/2.9.0..2.10.0

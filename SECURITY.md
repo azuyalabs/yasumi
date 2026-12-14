@@ -6,6 +6,7 @@ The following versions are supported with security updates:
 
 | Version | Supported          |
 | ------- | ------------------ |
+| 2.13.0  | :white_check_mark: |
 | 2.12.0  | :white_check_mark: |
 | 2.11.0  | :white_check_mark: |
 | 2.10.0  | :white_check_mark: |
