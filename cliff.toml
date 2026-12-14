@@ -117,7 +117,7 @@ commit_preprocessors = [
 
   # Check spelling of the commit message using https://github.com/crate-ci/typos.
   # If the spelling is incorrect, it will be fixed automatically.
-  { pattern = '.*', replace_command = 'typos --write-changes -' },
+  { pattern = '.*', replace_command = 'typos --write-changes - --format silent || true' },
 ]
 
 # An array of regex based parsers for extracting data from the commit message.
@@ -126,7 +126,6 @@ commit_preprocessors = [
 commit_parsers = [
   # skip commits related to composer (e.g. package updates)
   { message = "^chore\\(composer\\)", skip = true },
-  { message = ".*dependencies", skip = true },
 
   # skip commits related to fixes of code style issues
   { message = "^chore\\(style\\)", skip = true },
