@@ -12,6 +12,7 @@ followed by any architectural or technical changes.
 
 ### Features
 
+- Add Uzbekistan holiday provider ([#442](https://github.com/azuyalabs/yasumi/issues/442))
 - *(Hungary)* Add Christmas Eve as an official holiday from 2026 ([#440](https://github.com/azuyalabs/yasumi/issues/440))
 - Add Ecuador holiday provider ([#408](https://github.com/azuyalabs/yasumi/issues/408))
 
@@ -59,6 +60,7 @@ followed by any architectural or technical changes.
 ## New Contributors ❤️
 
 * @bardrop made their first contribution
+* @morgunovtech made their first contribution
 
 ## [2.12.0] - 2026-09-30
 
