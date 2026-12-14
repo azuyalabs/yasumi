@@ -53,4 +53,5 @@ return [
     'sv' => 'nyårsdagen',
     'tr' => 'Yılbaşı',
     'uk' => 'Новий Рік',
+    'uz_Latn' => 'Yangi yil',
 ];
