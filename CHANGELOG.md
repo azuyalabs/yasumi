@@ -25,6 +25,7 @@ followed by any architectural or technical changes.
 - Use the Julian-Gregorian gap of the year for Orthodox Easter ([#438](https://github.com/azuyalabs/yasumi/issues/438))
 - *(Germany)* Set Assumption of Mary to official holiday in Saarland ([#436](https://github.com/azuyalabs/yasumi/issues/436))
 - Default to the current year when no year is given
+- *(Canada)* Correct the year of Victoria Day and National Patriots' Day ([#433](https://github.com/azuyalabs/yasumi/issues/433))
 - *(Japan)* Apply legal conditions to bridge holidays ([#432](https://github.com/azuyalabs/yasumi/issues/432))
 
 ### Performance
@@ -51,6 +52,7 @@ followed by any architectural or technical changes.
 - *(Composer)* Bump packages to the latest used version
 - *(Rector)* Remove deprecated earlyReturn argument
 - *(Docs)* Remove astray trailing whitespace
+- Add support for PHP 8.6
 - *(Deps)* Drop unused ext-json, ext-intl and deprecation rules
 - *(Deps)* Pin GitHub actions to specific commit SHA
 
