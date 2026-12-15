@@ -202,4 +202,34 @@ class YasumiWorkdayTest extends TestCase
             ],
         ];
     }
+
+    /**
+     * Tests that a holiday observed in the neighbouring year is not counted as a working day.
+     *
+     * In the USA, New Year's Day 2022 falls on a Saturday and is observed on Friday 2021-12-31.
+     *
+     * @throws \Exception
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderObservedHolidayInNeighbouringYear')]
+    public function testObservedHolidayInNeighbouringYear(string $start, string $expectedNext, string $expectedPrevious): void
+    {
+        $provider = 'USA';
+        $timezone = 'America/New_York';
+        $startDate = new \DateTimeImmutable($start, new \DateTimeZone($timezone));
+
+        self::assertEquals($expectedNext, Yasumi::nextWorkingDay($provider, $startDate)->format(self::FORMAT_DATE));
+        self::assertEquals($expectedPrevious, Yasumi::prevWorkingDay($provider, $startDate)->format(self::FORMAT_DATE));
+    }
+
+    /**
+     * @return array<array> list of start dates with their expected next and previous working days
+     */
+    public static function dataProviderObservedHolidayInNeighbouringYear(): array
+    {
+        return [
+            ['2021-12-30', '2022-01-03', '2021-12-29'],
+            ['2022-01-03', '2022-01-04', '2021-12-30'],
+            ['2021-12-31', '2022-01-03', '2021-12-30'],
+        ];
+    }
 }
