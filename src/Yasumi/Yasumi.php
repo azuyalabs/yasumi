@@ -63,17 +63,13 @@ class Yasumi
         int $workingDays = 1,
     ): \DateTimeInterface {
         $date = $startDate instanceof \DateTime ? \DateTimeImmutable::createFromMutable($startDate) : $startDate;
-        $provider = null;
+        $providers = [];
         $oneDay = new \DateInterval('P1D');
 
         while ($workingDays > 0) {
             $date = $date->add($oneDay);
 
-            if (! $provider instanceof ProviderInterface || $provider->getYear() !== (int) $date->format('Y')) {
-                $provider = self::create($class, (int) $date->format('Y'));
-            }
-
-            if ($provider->isWorkingDay($date)) {
+            if (self::isWorkingDay($class, $date, $providers)) {
                 --$workingDays;
             }
         }
@@ -222,21 +218,55 @@ class Yasumi
         int $workingDays = 1,
     ): \DateTimeInterface {
         $date = $startDate instanceof \DateTime ? \DateTimeImmutable::createFromMutable($startDate) : $startDate;
-        $provider = null;
+        $providers = [];
         $oneDay = new \DateInterval('P1D');
 
         while ($workingDays > 0) {
             $date = $date->sub($oneDay);
 
-            if (! $provider instanceof ProviderInterface || $provider->getYear() !== (int) $date->format('Y')) {
-                $provider = self::create($class, (int) $date->format('Y'));
-            }
-
-            if ($provider->isWorkingDay($date)) {
+            if (self::isWorkingDay($class, $date, $providers)) {
                 --$workingDays;
             }
         }
 
         return $date;
+    }
+
+    /**
+     * Determines whether the given date is a working day for the given holiday provider.
+     *
+     * Holidays are calculated per calendar year, but an observed (substitute) holiday can fall in the calendar year
+     * before or after the holiday it replaces. For example, in the USA New Year's Day on a Saturday is observed on the
+     * Friday before, so 31 December is a holiday of the following year's provider. Near a year boundary the holidays
+     * of the neighbouring year are therefore checked as well.
+     *
+     * @param string                        $class     Holiday Provider name
+     * @param \DateTimeInterface            $date      the date to check
+     * @param array<int, ProviderInterface> $providers holiday providers created so far, keyed by year
+     *
+     * @throws \Exception
+     */
+    private static function isWorkingDay(string $class, \DateTimeInterface $date, array &$providers): bool
+    {
+        $year = (int) $date->format('Y');
+        $providers[$year] ??= self::create($class, $year);
+
+        if (! $providers[$year]->isWorkingDay($date)) {
+            return false;
+        }
+
+        $neighbouringYear = match ((int) $date->format('n')) {
+            1 => $year - 1,
+            12 => $year + 1,
+            default => null,
+        };
+
+        if (null === $neighbouringYear || $neighbouringYear < self::YEAR_LOWER_BOUND || $neighbouringYear > self::YEAR_UPPER_BOUND) {
+            return true;
+        }
+
+        $providers[$neighbouringYear] ??= self::create($class, $neighbouringYear);
+
+        return ! $providers[$neighbouringYear]->isHoliday($date);
     }
 }
