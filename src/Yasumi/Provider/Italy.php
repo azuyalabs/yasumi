@@ -134,7 +134,11 @@ class Italy extends AbstractProvider
      * in 1946, in which the Italian people were called to the polls to decide on the form of government, following
      * the Second World War and the fall of Fascism.
      *
+     * From 1977 to 2000 the holiday was held on the first Sunday of June (Law 54 of 5 March 1977). Law 336 of
+     * 20 November 2000 moved it back to 2 June from 2001.
+     *
      * @see https://en.wikipedia.org/wiki/Festa_della_Repubblica
+     * @see https://www.normattiva.it/eli/id/1977/03/07/077U0054/CONSOLIDATED
      *
      * @throws \InvalidArgumentException
      * @throws UnknownLocaleException
@@ -143,10 +147,14 @@ class Italy extends AbstractProvider
     protected function calculateRepublicDay(): void
     {
         if ($this->year >= 1946) {
+            $date = $this->year >= 1977 && $this->year <= 2000
+                ? "first sunday of june {$this->year}"
+                : "{$this->year}-6-2";
+
             $this->addHoliday(new Holiday(
                 'republicDay',
                 ['it' => 'Festa della Repubblica'],
-                new \DateTime("{$this->year}-6-2", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
+                new \DateTime($date, DateTimeZoneFactory::getDateTimeZone($this->timezone)),
                 $this->locale
             ));
         }
