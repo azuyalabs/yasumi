@@ -150,6 +150,10 @@
     <testsuite name="Norway">
       <directory>./tests/Norway</directory>
     </testsuite>
+    <!-- Test Suite for holidays in Peru -->
+    <testsuite name="Peru">
+      <directory>./tests/Peru</directory>
+    </testsuite>
     <!-- Test Suite for holidays in Poland -->
     <testsuite name="Poland">
       <directory>./tests/Poland</directory>
