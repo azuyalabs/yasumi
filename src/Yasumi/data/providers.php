@@ -161,6 +161,7 @@ return [
     'NL' => 'Netherlands',
     'NO' => 'Norway',
     'NZ' => 'NewZealand',
+    'PE' => 'Peru',
     'PL' => 'Poland',
     'PT' => 'Portugal',
     'RO' => 'Romania',
