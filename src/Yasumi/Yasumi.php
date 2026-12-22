@@ -63,17 +63,13 @@ class Yasumi
         int $workingDays = 1,
     ): \DateTimeInterface {
         $date = $startDate instanceof \DateTime ? \DateTimeImmutable::createFromMutable($startDate) : $startDate;
-        $provider = null;
+        $providers = [];
         $oneDay = new \DateInterval('P1D');
 
         while ($workingDays > 0) {
             $date = $date->add($oneDay);
 
-            if (! $provider instanceof ProviderInterface || $provider->getYear() !== (int) $date->format('Y')) {
-                $provider = self::create($class, (int) $date->format('Y'));
-            }
-
-            if ($provider->isWorkingDay($date)) {
+            if (self::isWorkingDayAcrossYears($class, $date, $providers)) {
                 --$workingDays;
             }
         }
@@ -222,21 +218,56 @@ class Yasumi
         int $workingDays = 1,
     ): \DateTimeInterface {
         $date = $startDate instanceof \DateTime ? \DateTimeImmutable::createFromMutable($startDate) : $startDate;
-        $provider = null;
+        $providers = [];
         $oneDay = new \DateInterval('P1D');
 
         while ($workingDays > 0) {
             $date = $date->sub($oneDay);
 
-            if (! $provider instanceof ProviderInterface || $provider->getYear() !== (int) $date->format('Y')) {
-                $provider = self::create($class, (int) $date->format('Y'));
-            }
-
-            if ($provider->isWorkingDay($date)) {
+            if (self::isWorkingDayAcrossYears($class, $date, $providers)) {
                 --$workingDays;
             }
         }
 
         return $date;
+    }
+
+    /**
+     * Determines whether the given date is a working day, also taking into account the holidays of the
+     * adjacent years.
+     *
+     * A holiday of one year can be observed on a date in another year (e.g. in the USA, New Year's Day 2022 fell on
+     * a Saturday and was observed on Friday 31 December 2021). Such a substitute holiday belongs to the holiday
+     * provider of the year of the original holiday, so the provider for the year of the date alone would miss it.
+     *
+     * @param array<int, ProviderInterface> $providers holiday provider instances, keyed by year (used as a cache)
+     *
+     * @throws \Exception
+     */
+    private static function isWorkingDayAcrossYears(string $class, \DateTimeInterface $date, array &$providers): bool
+    {
+        $year = (int) $date->format('Y');
+
+        foreach ([$year, $year - 1, $year + 1] as $y) {
+            if ($y < self::YEAR_LOWER_BOUND || $y > self::YEAR_UPPER_BOUND) {
+                continue;
+            }
+
+            $providers[$y] ??= self::create($class, $y);
+
+            if ($y === $year) {
+                if (! $providers[$y]->isWorkingDay($date)) {
+                    return false;
+                }
+
+                continue;
+            }
+
+            if ($providers[$y]->isHoliday($date)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

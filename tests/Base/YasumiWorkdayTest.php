@@ -134,6 +134,33 @@ class YasumiWorkdayTest extends TestCase
     }
 
     /**
+     * Tests that a holiday observed in another year than the holiday itself is skipped when traversing working days.
+     *
+     * In the USA, New Year's Day 2022 fell on a Saturday and was observed on Friday 31 December 2021.
+     *
+     * @throws \Exception
+     */
+    public function testHolidayObservedInAdjacentYear(): void
+    {
+        $provider = 'USA';
+        $timezone = 'America/New_York';
+
+        self::assertEquals(
+            '2021-12-31',
+            Yasumi::create($provider, 2022)->getHoliday('substituteHoliday:newYearsDay')->format(self::FORMAT_DATE)
+        );
+
+        $nextWorkingDay = Yasumi::nextWorkingDay($provider, new \DateTimeImmutable('2021-12-30', new \DateTimeZone($timezone)));
+        self::assertEquals('2022-01-03', $nextWorkingDay->format(self::FORMAT_DATE));
+
+        $previousWorkingDay = Yasumi::prevWorkingDay($provider, new \DateTimeImmutable('2022-01-03', new \DateTimeZone($timezone)));
+        self::assertEquals('2021-12-30', $previousWorkingDay->format(self::FORMAT_DATE));
+
+        $nextWorkingDay = Yasumi::nextWorkingDay($provider, new \DateTimeImmutable('2021-12-29', new \DateTimeZone($timezone)), 2);
+        self::assertEquals('2022-01-03', $nextWorkingDay->format(self::FORMAT_DATE));
+    }
+
+    /**
      * Tests when the next working day happens to be in the next year.
      *
      * @throws \Exception
