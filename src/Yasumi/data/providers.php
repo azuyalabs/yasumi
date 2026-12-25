@@ -92,6 +92,7 @@ return [
     'CH-VS' => 'Switzerland/Valais',
     'CH-ZG' => 'Switzerland/Zug',
     'CH-ZH' => 'Switzerland/Zurich',
+    'CL' => 'Chile',
     'CO' => 'Colombia',
     'CZ' => 'CzechRepublic',
     'DE' => 'Germany',
