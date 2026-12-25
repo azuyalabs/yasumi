@@ -20,6 +20,7 @@ return [
     'da' => 'nytårsaften',
     'de' => 'Silvester',
     'en' => 'New Year’s Eve',
+    'es' => 'Víspera de Año Nuevo',
     'ko' => '신년전야',
     'lv' => 'Vecgada vakars',
     'sv' => 'nyårsafton',
