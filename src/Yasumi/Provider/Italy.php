@@ -94,7 +94,7 @@ class Italy extends AbstractProvider
         if ($this->year >= 1949) {
             $this->addHoliday(new Holiday(
                 'liberationDay',
-                ['it' => 'Festa della Liberazione'],
+                ['en' => 'Liberation Day', 'it' => 'Festa della Liberazione'],
                 new \DateTime("{$this->year}-4-25", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
                 $this->locale
             ));
@@ -119,7 +119,7 @@ class Italy extends AbstractProvider
         if ($this->year >= 2026) {
             $this->addHoliday(new Holiday(
                 'sanFrancescoAssisi',
-                ['it' => 'Festa di San Francesco d’Assisi'],
+                ['en' => 'Saint Francis of Assisi', 'it' => 'Festa di San Francesco d’Assisi'],
                 new \DateTime("{$this->year}-10-4", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
                 $this->locale
             ));
@@ -145,7 +145,7 @@ class Italy extends AbstractProvider
         if ($this->year >= 1946) {
             $this->addHoliday(new Holiday(
                 'republicDay',
-                ['it' => 'Festa della Repubblica'],
+                ['en' => 'Republic Day', 'it' => 'Festa della Repubblica'],
                 new \DateTime("{$this->year}-6-2", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
                 $this->locale
             ));

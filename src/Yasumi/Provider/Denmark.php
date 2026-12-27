@@ -103,7 +103,7 @@ class Denmark extends AbstractProvider
 
         $this->addHoliday(new Holiday(
             'greatPrayerDay',
-            ['da' => 'store bededag'],
+            ['da' => 'store bededag', 'en' => 'Great Prayer Day'],
             new \DateTime("fourth friday {$easter}", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
             $this->locale
         ));

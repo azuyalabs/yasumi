@@ -94,7 +94,7 @@ class Norway extends AbstractProvider
         if ($this->year >= 1836) {
             $this->addHoliday(new Holiday(
                 'constitutionDay',
-                ['nb' => 'grunnlovsdagen'],
+                ['en' => 'Constitution Day', 'nb' => 'grunnlovsdagen'],
                 new \DateTime("{$this->year}-5-17", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
                 $this->locale
             ));

@@ -186,14 +186,14 @@ class Ukraine extends AbstractProvider
         if ($this->year >= 2024) {
             $this->addHoliday(new Holiday(
                 'victoryDay',
-                ['uk' => 'День перемоги', 'ru' => 'День победы'],
+                ['en' => 'Day of Victory over Nazism in World War II', 'ru' => 'День победы', 'uk' => 'День перемоги'],
                 new \DateTime("{$this->year}-05-08", new \DateTimeZone($this->timezone)),
                 $this->locale
             ));
         } elseif ($this->year >= 2015) {
             $this->addHoliday(new Holiday(
                 'victoryDay',
-                ['uk' => 'День перемоги', 'ru' => 'День победы'],
+                ['en' => 'Day of Victory over Nazism in World War II', 'ru' => 'День победы', 'uk' => 'День перемоги'],
                 new \DateTime("{$this->year}-05-09", new \DateTimeZone($this->timezone)),
                 $this->locale
             ));
@@ -216,14 +216,14 @@ class Ukraine extends AbstractProvider
         if ($this->year >= 2024) {
             $this->addHoliday(new Holiday(
                 'constitutionDay',
-                ['uk' => 'День Конституції', 'ru' => 'День Конституции'],
+                ['en' => 'Constitution Day', 'ru' => 'День Конституции', 'uk' => 'День Конституції'],
                 new \DateTime("{$this->year}-06-15", new \DateTimeZone($this->timezone)),
                 $this->locale
             ));
         } elseif ($this->year >= 1996) {
             $this->addHoliday(new Holiday(
                 'constitutionDay',
-                ['uk' => 'День Конституції', 'ru' => 'День Конституции'],
+                ['en' => 'Constitution Day', 'ru' => 'День Конституции', 'uk' => 'День Конституції'],
                 new \DateTime("{$this->year}-06-28", new \DateTimeZone($this->timezone)),
                 $this->locale
             ));
@@ -276,14 +276,14 @@ class Ukraine extends AbstractProvider
         if ($this->year >= 2023) {
             $this->addHoliday(new Holiday(
                 'defenderOfUkraineDay',
-                ['uk' => 'День захисника України', 'ru' => 'День Защитника Украины'],
+                ['en' => 'Day of Defenders of Ukraine', 'ru' => 'День Защитника Украины', 'uk' => 'День захисника України'],
                 new \DateTime("{$this->year}-10-01", new \DateTimeZone($this->timezone)),
                 $this->locale
             ));
         } elseif ($this->year >= 2015) {
             $this->addHoliday(new Holiday(
                 'defenderOfUkraineDay',
-                ['uk' => 'День захисника України', 'ru' => 'День Защитника Украины'],
+                ['en' => 'Day of Defenders of Ukraine', 'ru' => 'День Защитника Украины', 'uk' => 'День захисника України'],
                 new \DateTime("{$this->year}-10-14", new \DateTimeZone($this->timezone)),
                 $this->locale
             ));
@@ -310,8 +310,9 @@ class Ukraine extends AbstractProvider
             new Holiday(
                 'catholicChristmasDay',
                 [
-                    'uk' => 'Католицький день Різдва',
+                    'en' => 'Christmas Day',
                     'ru' => 'Католическое рождество',
+                    'uk' => 'Католицький день Різдва',
                 ],
                 new \DateTime("{$this->year}-12-25", new \DateTimeZone($this->timezone)),
                 $this->locale

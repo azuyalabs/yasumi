@@ -87,7 +87,7 @@ class Brazil extends AbstractProvider
         if ($this->year >= 1889) {
             $this->addHoliday(new Holiday(
                 'proclamationOfRepublicDay',
-                ['pt' => 'Dia da Proclamação da República'],
+                ['en' => 'Republic Proclamation Day', 'pt' => 'Dia da Proclamação da República'],
                 new \DateTime("{$this->year}-11-15", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
                 $this->locale
             ));
@@ -129,7 +129,7 @@ class Brazil extends AbstractProvider
         if ($this->year >= 1980) {
             $this->addHoliday(new Holiday(
                 'ourLadyOfAparecidaDay',
-                ['pt' => 'Dia de Nossa Senhora Aparecida'],
+                ['en' => 'Our Lady of Aparecida', 'pt' => 'Dia de Nossa Senhora Aparecida'],
                 new \DateTime("{$this->year}-10-12", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
                 $this->locale
             ));
@@ -170,7 +170,7 @@ class Brazil extends AbstractProvider
         if ($this->year >= 1792) {
             $this->addHoliday(new Holiday(
                 'tiradentesDay',
-                ['pt' => 'Dia de Tiradentes'],
+                ['en' => 'Tiradentes’ Day', 'pt' => 'Dia de Tiradentes'],
                 new \DateTime("{$this->year}-04-21", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
                 $this->locale
             ));
@@ -234,7 +234,7 @@ class Brazil extends AbstractProvider
             $type = $this->year <= 2023 ? Holiday::TYPE_OBSERVANCE : Holiday::TYPE_OFFICIAL;
             $this->addHoliday(new Holiday(
                 'blackConsciousnessDay',
-                ['pt' => 'Dia Nacional de Zumbi e da Consciência Negra'],
+                ['en' => 'Black Awareness Day', 'pt' => 'Dia Nacional de Zumbi e da Consciência Negra'],
                 new \DateTime("{$this->year}-11-20", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
                 $this->locale,
                 $type

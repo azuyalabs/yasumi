@@ -236,7 +236,7 @@ class Sweden extends AbstractProvider
 
         $this->addHoliday(new Holiday(
             'nationalDay',
-            ['sv' => $holidayName],
+            ['en' => 'National Day of Sweden', 'sv' => $holidayName],
             new \DateTime("{$this->year}-6-6", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
             $this->locale
         ));

@@ -126,7 +126,7 @@ class Austria extends AbstractProvider
 
         $this->addHoliday(new Holiday(
             'nationalDay',
-            ['de' => 'Nationalfeiertag'],
+            ['de' => 'Nationalfeiertag', 'en' => 'National Day'],
             new \DateTime("{$this->year}-10-26", new \DateTimeZone($this->timezone)),
             $this->locale
         ));
