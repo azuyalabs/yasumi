@@ -93,6 +93,7 @@ class Spain extends AbstractProvider
                 'nationalDay',
                 [
                     'ca' => 'Festa Nacional d’Espanya',
+                    'en' => 'National Day',
                     'es' => 'Fiesta Nacional de España',
                 ],
                 new \DateTime("{$this->year}-10-12", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
@@ -121,6 +122,7 @@ class Spain extends AbstractProvider
                 'constitutionDay',
                 [
                     'ca' => 'Dia de la Constitució',
+                    'en' => 'Constitution Day',
                     'es' => 'Día de la Constitución',
                 ],
                 new \DateTime("{$this->year}-12-6", DateTimeZoneFactory::getDateTimeZone($this->timezone)),

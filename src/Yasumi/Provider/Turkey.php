@@ -86,6 +86,7 @@ class Turkey extends AbstractProvider
         }
 
         $this->addHoliday(new Holiday('commemorationAtaturk', [
+            'en' => 'Commemoration of Atatürk, Youth and Sports Day',
             'tr' => 'Atatürk’ü Anma, Gençlik ve Spor Bayramı',
         ], new \DateTime("{$this->year}-05-19", new \DateTimeZone($this->timezone)), $this->locale));
     }
@@ -113,6 +114,7 @@ class Turkey extends AbstractProvider
         }
 
         $this->addHoliday(new Holiday('nationalSovereigntyDay', [
+            'en' => 'National Sovereignty and Children’s Day',
             'tr' => $holidayName,
         ], new \DateTime("{$this->year}-04-23", new \DateTimeZone($this->timezone)), $this->locale));
     }
@@ -132,6 +134,7 @@ class Turkey extends AbstractProvider
         }
 
         $this->addHoliday(new Holiday('democracyDay', [
+            'en' => 'Democracy and National Unity Day',
             'tr' => 'Demokrasi ve Millî Birlik Günü',
         ], new \DateTime("{$this->year}-07-15", new \DateTimeZone($this->timezone)), $this->locale));
     }
@@ -159,6 +162,7 @@ class Turkey extends AbstractProvider
         }
 
         $this->addHoliday(new Holiday('victoryDay', [
+            'en' => 'Victory Day',
             'tr' => 'Zafer Bayramı',
         ], new \DateTime("{$this->year}-08-30", new \DateTimeZone($this->timezone)), $this->locale, $holidayType));
     }
@@ -181,6 +185,7 @@ class Turkey extends AbstractProvider
         }
 
         $this->addHoliday(new Holiday('republicDay', [
+            'en' => 'Republic Day',
             'tr' => 'Cumhuriyet Bayramı',
         ], new \DateTime("{$this->year}-10-29", new \DateTimeZone($this->timezone)), $this->locale));
     }

@@ -123,7 +123,7 @@ class Greece extends AbstractProvider
         }
 
         $this->addHoliday(
-            new Holiday($holiday, ['el' => 'Καθαρά Δευτέρα'], $date, $this->locale)
+            new Holiday($holiday, ['el' => 'Καθαρά Δευτέρα', 'en' => 'Clean Monday'], $date, $this->locale)
         );
     }
 
@@ -178,7 +178,7 @@ class Greece extends AbstractProvider
         if ($this->year >= 1940) {
             $this->addHoliday(new Holiday(
                 'ohiDay',
-                ['el' => 'Επέτειος του Όχι'],
+                ['el' => 'Επέτειος του Όχι', 'en' => 'Ohi Day'],
                 new \DateTime("{$this->year}-10-28", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
                 $this->locale
             ));

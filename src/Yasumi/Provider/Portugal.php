@@ -94,7 +94,7 @@ class Portugal extends AbstractProvider
         if ($this->year >= 1974) {
             $this->addHoliday(new Holiday(
                 '25thApril',
-                ['pt' => 'Dia da Liberdade'],
+                ['en' => 'Freedom Day', 'pt' => 'Dia da Liberdade'],
                 new \DateTime("{$this->year}-04-25", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
                 $this->locale,
                 Holiday::TYPE_OFFICIAL
@@ -172,7 +172,7 @@ class Portugal extends AbstractProvider
         if (($this->year >= 1910 && $this->year <= 2012) || $this->year >= 2016) {
             $this->addHoliday(new Holiday(
                 'portugueseRepublic',
-                ['pt' => 'Implantação da República Portuguesa'],
+                ['en' => 'Republic Day', 'pt' => 'Implantação da República Portuguesa'],
                 new \DateTime("{$this->year}-10-05", DateTimeZoneFactory::getDateTimeZone($this->timezone)),
                 $this->locale
             ));

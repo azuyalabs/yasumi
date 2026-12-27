@@ -97,7 +97,7 @@ class Germany extends AbstractProvider
         if ($this->year >= 1990) {
             $this->addHoliday(new Holiday(
                 'germanUnityDay',
-                ['de' => 'Tag der Deutschen Einheit'],
+                ['de' => 'Tag der Deutschen Einheit', 'en' => 'German Unity Day'],
                 new \DateTime("{$this->year}-10-3", new \DateTimeZone($this->timezone)),
                 $this->locale
             ));
