@@ -60,6 +60,11 @@ class Romania extends AbstractProvider
         $this->addHoliday($this->christmasDay($this->year, $this->timezone, $this->locale));
         $this->addHoliday($this->secondChristmasDay($this->year, $this->timezone, $this->locale));
 
+        // Good Friday became a legal holiday on 16.03.2018 (Law 64/2018)
+        if ($this->year >= 2018) {
+            $this->addHoliday($this->goodFriday($this->year, $this->timezone, $this->locale));
+        }
+
         if ($this->year >= 2024) {
             $this->addHoliday($this->epiphany($this->year, $this->timezone, $this->locale));
             $this->calculateStJohnsDay();

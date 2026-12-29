@@ -38,6 +38,7 @@ return [
     'pl' => 'Wielki Piątek',
     'pt' => 'Sexta feira santa',
     'pt_PT' => 'Sexta-feira Santa',
+    'ro' => 'Vinerea Mare',
     'sk' => 'Veľký piatok',
     'sv' => 'långfredagen',
 ];
