@@ -65,6 +65,10 @@ class RomaniaTest extends RomaniaBaseTestCase implements ProviderTestCase
             $national_holidays[] = 'childrensDay';
         }
 
+        if ($this->year >= 2018) {
+            $national_holidays[] = 'goodFriday';
+        }
+
         if ($this->year >= 2024) {
             $national_holidays[] = 'epiphany';
             $national_holidays[] = 'stJohnsDay';
